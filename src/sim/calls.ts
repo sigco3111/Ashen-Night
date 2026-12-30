@@ -266,7 +266,7 @@ function callOff(world: World, beacon: Beacon) {
 }
 
 /** A canister that meets the roof bursts there, and nothing comes of it below. */
-function stoppedOnWay(world: World, beacon: Beacon, def: StrikeByKind['emp']) {
+function stoppedOnWay(world: World, beacon: Beacon, def: { radius: number }) {
   const { x, y, stopped } = endOf(world, world.ship, 'canister', beacon.x, beacon.y);
   if (stopped) burstOnRoof(world, beacon.id, x, y, def.radius * 0.5);
   return stopped;
@@ -314,6 +314,10 @@ function beginStrike(world: World, beacon: Beacon, def: InstantStrike) {
       startField(world, beacon, def);
       world.events.emit('emp', { id: beacon.id, x: beacon.x, y: beacon.y, r: def.radius });
       return;
+    case 'quake':
+      if (stoppedOnWay(world, beacon, def)) return;
+      quakeStrike(world, beacon, def);
+      return;
     case 'wing':
       callWing(world, def);
       return;
@@ -329,6 +333,18 @@ function beginStrike(world: World, beacon: Beacon, def: InstantStrike) {
       if (world.player.mode !== 'dropping') world.pickups.push({ kind: 'mech', x, y, life: Infinity, def });
     }
   }
+}
+
+/**
+ * What comes down shakes the ground and nothing else: no shell is touched, but whatever stands in the circle is thrown
+ * down and slow to rise. The player's own side is thrown too, and hurt by none of it.
+ */
+function quakeStrike(world: World, beacon: Beacon, def: StrikeByKind['quake']) {
+  explode(world, beacon.x, beacon.y, def.radius, 0, { source: 'quake', knock: def.knock, friendly: true, ap: 0, apBlast: 0, blast: 0 });
+  world.forEnemiesNear(beacon.x, beacon.y, def.radius, (enemy) => {
+    if (enemy.sheltered || enemy.dead) return;
+    enemy.stun = Math.max(enemy.stun, def.stun);
+  });
 }
 
 /** Follow the target, then its last known position. Never fire through the roof. */

@@ -49,8 +49,8 @@ export const STRIKE_COLORS: Record<string, string> = {
   strafe: pigment.yellow881, cluster: pigment.lime819, airstrike: pigment.gold806, barrage: pigment.amber758, napalm: pigment.red565, armada: pigment.amber846,
   // beams and precision shots: white to pale violet
   railgun: pigment.lilac826, sunlance: pigment.sand921,
-  // what slows and weakens: violet-blue
-  emp: pigment.blue494,
+  // what slows and weakens: violet-blue, and the ground itself in its own brown
+  emp: pigment.blue494, quake: pigment.umber468,
   // what lands on our side: the sky blue of the allies, supplies leaning to green
   sentry: pigment.mint840, squad: pigment.blue722, wing: pigment.cyan804, mechdrop: pigment.sea874, resupply: pigment.green839,
 };
@@ -106,6 +106,13 @@ const strikesData = worded({
     job: 'hold', color: STRIKE_COLORS.emp, code: ['U', 'R', 'L', 'D'],
     cooldown: 60, delay: 0.6, kind: 'emp' as const, radius: 540, life: 25, slow: 0.4, damage: 60, ap: 6, // damage: to what flies
     unlocked: false, cost: 40,
+  },
+  // It breaks nothing and kills nobody: it throws what stands in its circle down and keeps it there, for the guns and the
+  // allies to finish, or for the player to walk away from. Nothing of the player's side is hurt by it.
+  quake: {
+    job: 'hold', color: STRIKE_COLORS.quake, code: ['D', 'D', 'L', 'U'],
+    cooldown: 85, delay: 1.5, kind: 'quake' as const, radius: 620, stun: 3.2, knock: 620,
+    unlocked: false, cost: 50,
   },
   // ---- hunt: few targets, thick armour
   airstrike: {

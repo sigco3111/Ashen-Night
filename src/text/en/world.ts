@@ -57,6 +57,7 @@ export default {
     airstrike: { name: 'Bombers', desc: 'Drops large bombs along the direction of your throw. Strong against large enemies, over a narrow area.' },
     railgun: { name: 'Railgun', desc: 'Aims at the largest enemy by itself and fires several shots.' },
     sunlance: { name: 'Sunlance', desc: 'A powerful beam follows large enemies. It has a long cooldown.' },
+    quake: { name: 'Quake', desc: 'Breaks nothing and kills nobody: everything in the circle is thrown down and slow to rise. Your own side is unharmed.' },
     emp: { name: 'EMP', desc: 'Slows the enemies in range and lowers their armor by one level. It does almost no damage.' },
     resupply: { name: 'Supply station', desc: 'Raises a shield and repairs allies. In range, your main gun reloads faster and does more damage.' },
     squad: { name: 'Mech squad', desc: 'Light and heavy mechs join and fight beside you. They stay until destroyed. Up to 3 called squads stay with you at once.' },

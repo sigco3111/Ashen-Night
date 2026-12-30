@@ -52,6 +52,8 @@ function workOf(def: Strike): { hit?: number; area?: number; stay?: number; ap?:
     case 'emp':
     case 'resupply':
       return { area: circle(def.radius), hit: def.damage, stay: def.life };
+    case 'quake': // nothing is hurt; what it buys is the time nothing stands up in
+      return { area: circle(def.radius), hit: 0, stay: def.stun };
     case 'armada':
     case 'mechdrop':
       return {};
