@@ -14,9 +14,9 @@ export const ENDLESS = {
   breatherRate: 0.05, // share of the push rate that goes on during a breather
   pack: { base: 80, perWave: 9, max: 180, vary: 0.2 },
   rate: { base: 7, perWave: 1.4, max: 26 },
-  unlock: { mite: 0, beetle: 30, flyer: 75, spitter: 110, bomber: 150, leaper: 200, charger: 250, reaver: 380 },
-  weights: { mite: 30, beetle: 2, flyer: 1.6, spitter: 1.4, bomber: 1.4, leaper: 1.4, charger: 0.8, reaver: 0.5 },
-  intro: { beetle: 3, flyer: 8, spitter: 3, bomber: 8, leaper: 4, charger: 2, reaver: 1 },
+  unlock: { mite: 0, beetle: 30, flyer: 75, spitter: 110, bomber: 150, leaper: 200, charger: 250, cluster: 330, reaver: 380 },
+  weights: { mite: 30, beetle: 2, flyer: 1.6, spitter: 1.4, bomber: 1.4, leaper: 1.4, charger: 0.8, cluster: 0.7, reaver: 0.5 },
+  intro: { beetle: 3, flyer: 8, spitter: 3, bomber: 8, leaper: 4, charger: 2, cluster: 3, reaver: 1 },
   mortars: { first: 300, every: 160, count: 2, maxAlive: 4 },
   big: { first: 180, every: 150, order: ['brood', 'colossus'], broodPer: 0.5 }, // brood count grows by broodPer each round
   // assaults: at these parts of a push (the second from wave `twoFrom`), `size` bodies and `perWave` more each wave up to `max`

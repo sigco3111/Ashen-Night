@@ -6,7 +6,7 @@ export default {
 
   enemies: {
     mite: { name: '진드기' }, leaper: { name: '도약충' }, beetle: { name: '갑충' }, spitter: { name: '포격충' }, bomber: { name: '자폭충' },
-    charger: { name: '돌격충' }, flyer: { name: '날벌레' }, reaver: { name: '약탈충' }, mortar: { name: '포낭' }, brood: { name: '모체' },
+    charger: { name: '돌격충' }, cluster: { name: '알집충' }, flyer: { name: '날벌레' }, reaver: { name: '약탈충' }, mortar: { name: '포낭' }, brood: { name: '모체' },
     heap: { name: '길막이 더미' },
     nest: { name: '둥지' }, greatnest: { name: '큰 둥지' }, mothernest: { name: '어미 둥지' }, gland: { name: '분비샘' }, thorn: { name: '가시탑' }, furnace: { name: '화로' }, greatfurnace: { name: '큰 화로' }, mine: { name: '불씨 지뢰' }, colossus: { name: '거상' }, massif: { name: '산괴' },
   },

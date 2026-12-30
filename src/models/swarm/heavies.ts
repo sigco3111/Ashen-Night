@@ -45,6 +45,30 @@ export function beetle(kit: Kit) {
   });
 }
 
+/** 알집충: a bloated sac on six short legs, the eggs glowing through its skin. When it bursts they come out and run. */
+export function cluster(kit: Kit) {
+  kit.body(hide([[-0.92, 0.6, 0.3, 0.2], [-0.45, 0.68, 0.5, 0.36, 0.3], [0.1, 0.72, 0.56, 0.4, 0.34], [0.55, 0.64, 0.38, 0.26], [0.8, 0.56, 0.22, 0.14]]));
+  // the sac: a pair of bulges a side, the eggs lit inside them, and a band of heat where the skin is stretched
+  kit.mirror((side) => {
+    for (let index = 0; index < 2; index++) {
+      const x = -0.4 + index * 0.5;
+      kit.body(ball(0.44, 1), { at: [x, 0.94, 0.28 * side], scale: [1.12, 0.92, 0.8], m: 'membrane' });
+      kit.glow(ball(0.2), { at: [x, 1.02, 0.42 * side], c: 'core' });
+      kit.glow(ball(0.13), { at: [x - 0.12, 0.88, 0.46 * side], c: 'seam' });
+    }
+  });
+  kit.body(ball(0.52, 1), { at: [-0.08, 1.0, 0], scale: [1.3, 1.02, 0.98], m: 'plate' });
+  kit.glow(ring(0.54, 0.045, 10), { at: [-0.08, 1.0, 0], rot: [0, 0, 0], c: 'seam' });
+  // head: a small jaw on a short neck, and the sensor that looks ahead
+  kit.body(ball(0.3), { at: [0.8, 0.62, 0], scale: [1.25, 0.9, 0.9], m: 'armor' });
+  kit.glow(box(0.1, 0.05, 0.34), { at: [0.97, 0.68, 0], c: 'eye' });
+  kit.mirror((side) => {
+    [[0.45, 0.62], [-0.05, -0.04], [-0.55, -0.66]].forEach(([x, foot], index) => {
+      kit.leg([x, 0.58, 0.34 * side], [x * 0.6 + foot * 0.4, 0.68, 0.78 * side], [foot, 0, 0.96 * side], 0.13, index % 2 ? 0 : PI, { shin: 'joint' });
+    });
+  });
+}
+
 /** 산포기: a tank of acid with a barrel. The banded tank fills its back, the neck beside it rears to fire; three long legs set it up like a tripod. */
 export function spitter(kit: Kit) {
   kit.body(hide([[-0.8, 0.74, 0.18, 0.12], [-0.3, 0.72, 0.36, 0.2], [0.2, 0.7, 0.34, 0.22, 0.2], [0.5, 0.64, 0.2, 0.16], [0.68, 0.56, 0.08, 0.06]]), { m: 'plate' });

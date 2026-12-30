@@ -1,28 +1,28 @@
 {
-  "name": "ashen-night",
-  "version": "1.0.0",
-  "description": "A first-person mech shooter in the browser, built into one HTML file",
-  "private": true,
-  "license": "SEE LICENSE IN LICENSE.md",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/s1974565/ashen-night.git"
-  },
-  "type": "module",
-  "scripts": {
-    "build": "node build.mjs",
-    "test": "node --test --test-concurrency=4 test/*.test.mjs",
-    "smoke": "node build.mjs && node test/smoke.mjs",
-    "headless": "node build.mjs && node test/dev-headless.mjs",
-    "typecheck": "tsc --noEmit"
-  },
-  "dependencies": {
-    "inkjs": "2.4.0",
-    "three": "^0.187.0"
-  },
-  "devDependencies": {
-    "@types/three": "0.187.0",
-    "esbuild": "0.28.2",
-    "typescript": "6.0.3"
-  }
+ "name": "ashen-night",
+ "version": "1.1.0",
+ "description": "A first-person mech shooter in the browser, built into one HTML file",
+ "private": true,
+ "license": "SEE LICENSE IN LICENSE.md",
+ "repository": {
+  "type": "git",
+  "url": "git+https://github.com/s1974565/ashen-night.git"
+ },
+ "type": "module",
+ "scripts": {
+  "build": "node build.mjs",
+  "test": "node --test --test-concurrency=4 test/*.test.mjs",
+  "smoke": "node build.mjs && node test/smoke.mjs",
+  "headless": "node build.mjs && node test/dev-headless.mjs",
+  "typecheck": "tsc --noEmit"
+ },
+ "dependencies": {
+  "inkjs": "2.4.0",
+  "three": "^0.187.0"
+ },
+ "devDependencies": {
+  "@types/three": "0.187.0",
+  "esbuild": "0.28.2",
+  "typescript": "6.0.3"
+ }
 }

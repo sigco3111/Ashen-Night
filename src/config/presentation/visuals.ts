@@ -182,6 +182,10 @@ const visualsData = {
       scale: 1, legAmp: 0.28, maxGait: 4, bob: 0.03, sway: 0.04, lean: 0.05, glow: 1.3, gait: 'crawl',
       palette: { ...REAR_CORE, hull: pigment.stone343, plate: pigment.stone397, armor: pigment.stone457 }, corpse: { drop: 0.26, tilt: 0.2 },
     },
+    cluster: {
+      scale: 1, legAmp: 0.24, maxGait: 3.4, bob: 0.05, sway: 0.03, lean: 0.04, glow: 1.6, gait: 'crawl',
+      palette: { hull: pigment.moss358, plate: pigment.moss430, armor: pigment.moss492, joint: pigment.moss358 }, corpse: { drop: 0.4, tilt: 0.55 },
+    },
     spitter: {
       scale: 1, legAmp: 0.36, maxGait: 4, bob: 0.05, sway: 0.05, lean: 0.06, glow: 1.5, gait: 'crawl',
       palette: { hull: pigment.mauve322, plate: pigment.lilac374, armor: pigment.rose438, joint: pigment.mauve259 }, corpse: { drop: 0.34, tilt: 0.5 },

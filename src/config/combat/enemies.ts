@@ -90,6 +90,12 @@ const enemiesData = worded({
     plate: { arc: 80 * DEG, band: [-1, 2] }, soft: 3, // armoured all over, thickest ahead and down to the ground: a machine gun gets in at the heat sink only
     weak: { band: [0.25, 0.8], side: 'back', armor: 0 }, // glowing heat sink: dodge the charge, then shoot its back
   },
+  cluster: {
+    radius: 30, height: 46, hull: [0.86, 0.5], hp: 460, armor: 2, speed: 74, damage: 20, mass: 4, salvage: 0.55,
+    color: pigment.lime840, body: pigment.moss412,
+    splits: { type: 'leaper', count: 3 }, // what climbs out of the sacs when it bursts
+    weak: { band: [0.35, 0.95], side: 'back', armor: 0 }, // the egg sacs on its back: they glow through the skin
+  },
   flyer: {
     radius: 16, height: 10, hp: 16, armor: 0, speed: 210, damage: 10, mass: 0.3, salvage: 0.05,
     color: pigment.orange786, body: pigment.gray294, flying: true,

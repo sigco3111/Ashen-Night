@@ -96,6 +96,8 @@ export const RECORDS = {
   metKey: ':met', // kinds of the swarm that have been met, by id (ui/met.ts)
   finishedKey: ':finished', // the story has been finished once (core/campaign/unlocks.ts)
   chosenKey: ':chosen', // what has been decided in it at some time (core/campaign/unlocks.ts)
+  challengeKey: ':challenge', // best run of each week of the weekly challenge, by week id (ui/challenge.ts)
+  careerKey: ':career', // every battle fought and the badges it earned (ui/career.ts)
 };
 
 /** Whose armour the preparation shows once they have been met (ui/met.ts), and the night that brings each: whoever is past it has met them. */

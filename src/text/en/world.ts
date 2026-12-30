@@ -6,7 +6,7 @@ export default {
 
   enemies: {
     mite: { name: 'Mite' }, leaper: { name: 'Leaper' }, beetle: { name: 'Beetle' }, spitter: { name: 'Spitter' }, bomber: { name: 'Burster' },
-    charger: { name: 'Charger' }, flyer: { name: 'Flyer' }, reaver: { name: 'Reaver' }, mortar: { name: 'Lobber' }, brood: { name: 'Brood' },
+    charger: { name: 'Charger' }, cluster: { name: 'Eggback' }, flyer: { name: 'Flyer' }, reaver: { name: 'Reaver' }, mortar: { name: 'Lobber' }, brood: { name: 'Brood' },
     heap: { name: 'Roadblock' },
     nest: { name: 'Nest' }, greatnest: { name: 'Great nest' }, mothernest: { name: 'Mother nest' }, gland: { name: 'Gland' }, thorn: { name: 'Thorn tower' }, furnace: { name: 'Furnace' }, greatfurnace: { name: 'Great furnace' }, mine: { name: 'Ember mine' }, colossus: { name: 'Colossus' }, massif: { name: 'Massif' },
   },

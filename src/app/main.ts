@@ -4,7 +4,8 @@ import stories from 'story-json';
 import workerCode from 'sound-worker';
 import song from 'song-file';
 import { GAME, STRIKES, DIFFICULTY, LOADING, MISSIONS, SCREENS } from '../config/index.ts';
-import { fillSlots, fitLevels, kitFor, newCampaign, refundClosed, unlockStrike, nthOf } from '../core/campaign/progress.ts';
+import { fillSlots, fitLevels, kitFor, newCampaign, refundClosed, unlockStrike, nthOf, STARTING_STRIKES } from '../core/campaign/progress.ts';
+import { challengeFor, gradeOf } from '../core/campaign/challenge.ts';
 import { createPerf } from '../core/perf.ts';
 import { forget, load, store } from '../core/storage.ts';
 import { inBackground } from '../core/tasks.ts';
@@ -26,6 +27,8 @@ import { createScreens } from '../ui/screens.ts';
 import { createPerfOverlay, perfReport } from '../ui/perf.ts';
 import { codeText } from '../ui/dom.ts';
 import { shareCode } from '../ui/skirmish.ts';
+import { bestChallenge, recordChallenge } from '../ui/challenge.ts';
+import { noteBattle, noteGrade, noteStoryEnd } from '../ui/career.ts';
 import { createInput } from './input.ts';
 import { rememberedLanguage, speak } from './language.ts';
 import { createLoader } from './loading.ts';
@@ -130,11 +133,15 @@ async function runStory(run: Campaign, reader: StoryReader): Promise<void> {
   if (!finished) return boot();
   const opened = !modesOpen(settings);
   markFinished();
+  toastBadges(noteStoryEnd());
   forget(GAME.saveKey);
   await screens.ending(opened);
   campaign = null;
   return boot();
 }
+
+/** Say what each badge a battle earned is. */
+const toastBadges = (ids: ReturnType<typeof noteBattle>) => ids.forEach((id) => screens.toast(T.screens.career.earned(T.screens.badges[id].name)));
 
 function unlock(run: Campaign, id: string) {
   if (!unlockStrike(run, id)) return;
@@ -216,6 +223,7 @@ async function playNight(run: Campaign, id: number, results: StoryResults, { kee
     const out = await missions.run(id, { ...kit, replay, again }, { mapJob, info, onWon });
     if (out.status === 'won') {
       onWon?.(out.result);
+      toastBadges(noteBattle(out.result));
       await screens.results(out.result, id, replay);
       return null;
     }
@@ -240,6 +248,7 @@ async function runFreePlay(setup?: FreeSetup | null) {
       if (out.status === 'title') return;
       map = undefined; // the played one is wrecked: the seed makes it anew
       if (out.status === 'restart') continue;
+      toastBadges(noteBattle(out.result));
       const pick = await screens.endlessResults(out.result, { ...out.result.place, ...setup });
       if (pick === 'menu') return;
       if (pick === 'setup') { setup = await screens.skirmish(); break; }
@@ -250,6 +259,32 @@ async function runFreePlay(setup?: FreeSetup | null) {
 function playFreely(setup: FreeSetup, map: GameMap | undefined) {
   const id = 'skirmish', kit = kitFor(setup, id);
   return missions.run(id, { ...kit, skirmish: setup.skirmish, map }, { info: { eyebrow: MISSIONS[id].title, title: setup.name ?? landOf(id), ...ordersOf(id) } });
+}
+
+/**
+ * This week's challenge: the same battlefield, the same machine and the same rules for everyone who plays it this week, with no
+ * shop in the way. Its best run is kept for the week, and the grade of the run stands in the record.
+ */
+async function runChallenge() {
+  const setup = challengeFor(), id = 'skirmish' as const;
+  for (;;) {
+    if (!(await screens.challenge(setup, bestChallenge(setup.id)))) return;
+    const run: Campaign = {
+      ...newCampaign(setup.difficulty), seed: setup.seed, weapon: setup.weapon, loadout: [...setup.loadout],
+      unlocked: [...new Set([...STARTING_STRIKES, ...setup.loadout])],
+      upgrades: { ...setup.upgrades }, strikeLevels: { ...setup.strikeLevels }, abilities: [...setup.abilities],
+    };
+    const out = await missions.run(id, { ...kitFor(run, id), skirmish: setup.place, swarm: setup.swarm },
+      { info: { eyebrow: T.screens.challenge.title, title: landOf(id), ...ordersOf(id) } });
+    if (out.status === 'title') return;
+    if (out.status === 'restart') continue;
+    const grade = gradeOf(out.result.score);
+    const record = recordChallenge(setup.id, { score: out.result.score, time: out.result.time, kills: out.result.kills, grade, at: Date.now() });
+    toastBadges(noteBattle(out.result));
+    toastBadges(noteGrade(grade));
+    const pick = await screens.challengeResults(out.result, { setup, grade, record });
+    if (pick === 'menu') return;
+  }
 }
 
 /**
@@ -332,6 +367,8 @@ async function boot(): Promise<void> {
       if (!renderer.intact(settings.quality)) await loader.setQuality(settings.quality);
       continue;
     }
+    if (pick === 'challenge') { await runChallenge(); continue; }
+    if (pick === 'career') { await screens.career(); continue; }
     if (pick === 'replay') { await runReplay(); continue; }
     if (pick === 'skirmish') { await runFreePlay(); continue; }
     if (pick === 'new') {

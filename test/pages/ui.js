@@ -13,6 +13,7 @@ import { describeMods } from '../../src/story/consequences.ts';
 import { createScreens } from '../../src/ui/screens.ts';
 import { buildMapSteps, skirmishRecipe } from '../../src/sim/worldgen/index.ts';
 import { freeCampaign } from '../../src/core/campaign/progress.ts';
+import { challengeFor } from '../../src/core/campaign/challenge.ts';
 import { createRng } from '../../src/core/rng.ts';
 import { createPerfOverlay, perfReport } from '../../src/ui/perf.ts';
 import { createBackdrop } from '../../src/render/backdrop.ts';
@@ -105,6 +106,11 @@ const MENU = {
     return whenPreview(false);
   },
   loadout: () => { localStorage.removeItem(GAME.saveKey + RECORDS.lastKey); screens.skirmish(); return whenPreview(true); },
+  challenge: () => screens.challenge(challengeFor(), { score: 7420, time: 604, kills: 3108, grade: 'A', at: Date.now() }),
+  career: () => {
+    localStorage.setItem(GAME.saveKey + RECORDS.careerKey, JSON.stringify({ battles: 14, wins: 9, kills: 12840, seconds: 9132, strikes: 231, bestKills: 1418, bestStrikeKills: 604, bestWave: 11, extractions: 3, flawless: 4, storyFinished: true, bestGrade: 'A', badges: ['firstWin', 'storyEnd', 'kills100', 'kills1000', 'career10k', 'flawless', 'wave10', 'extracted'] }));
+    screens.career();
+  },
   endless: () => {
     localStorage.setItem(GAME.saveKey + RECORDS.bestKey, JSON.stringify({ metro: { score: 1313, time: 611, kills: 702, code: '1-00000', name: '회색 둑길' } }));
     screens.endlessResults({ kills: 1184, time: 1007, score: 2191, wave: 9, wrecked: 46, caches: 3, strikes: 31, ejects: 2, allyLosses: 31, killsBy: { player: 702, strike: 164, sentry: 205, ally: 96, env: 17 } }, { biome: 'metro', name: '불 꺼진 환승역', seed: 482193, code: '482193-r3mrr' });

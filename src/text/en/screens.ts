@@ -13,7 +13,8 @@ export default {
     start: 'Start story', resume: 'Continue', restart: 'New game', locked: 'Finish the story to unlock', headphones: 'Headphones recommended',
     newer: (version: string) => `Version ${version} is out`, toNewer: 'Play it',
     /** What each mode beside the story is about. */
-    modes: { replay: 'Play any night of the story again', skirmish: 'Endless night on ground you pick' },
+    modes: { challenge: 'This week', replay: 'Play any night of the story again', skirmish: 'Endless night on ground you pick' },
+    challengeNote: 'The same battle for everyone, this week',
   },
   credits: {
     title: 'Credits',
@@ -96,6 +97,36 @@ export default {
     ledger: 'Parts', copy: 'Copy', samePlace: 'Same place again', setup: 'Change setup',
   },
 
+  challenge: {
+    title: 'Weekly challenge', modes: 'The same battle for everyone, every week',
+    week: (from: string, to: string) => `${from} – ${to}`,
+    opens: 'A new battlefield every Monday at 00:00',
+    place: 'Battlefield', mech: 'Mech', rules: 'Rules', loadout: 'Strikes',
+    swarm: (mult: string) => `Enemies and allies ×${mult}`,
+    noShop: 'No shop: everyone goes out with the same mech and strikes',
+    best: "This week's best", none: 'No record yet',
+    grade: 'Grade', start: 'Start the challenge',
+    again: 'Run it again',
+  },
+  career: {
+    title: 'Record', modes: 'Your battles and badges',
+    battles: 'Battles', wins: 'Nights won', kills: 'Kills', time: 'Time fought', strikes: 'Strikes called',
+    badges: 'Badges', count: (have: number, all: number) => `${have} / ${all}`,
+    earned: (name: string) => `Badge earned: ${name}`,
+  },
+  badges: {
+    firstWin: { name: 'First night', desc: 'Held a night' },
+    storyEnd: { name: 'Seven nights', desc: 'Saw the story to its end' },
+    kills100: { name: 'Hundred', desc: 'Killed 100 in one night' },
+    kills1000: { name: 'Thousand', desc: 'Killed 1,000 in one night' },
+    career10k: { name: 'Ten thousand', desc: 'Killed 10,000 in all' },
+    strike500: { name: 'From orbit', desc: 'Killed 500 in one night with strikes' },
+    flawless: { name: 'Without a loss', desc: 'Held a night without losing the mech' },
+    wave10: { name: 'Tenth wave', desc: 'Reached wave 10 in free play' },
+    extracted: { name: 'Home', desc: 'Left on the dropship' },
+    challengeS: { name: 'S grade', desc: 'Earned an S in the weekly challenge' },
+    fivePlaces: { name: 'Five battlefields', desc: 'Set a best record in five places' },
+  },
   lock: 'Click to take the seat',
   loading: {
     failed: "Couldn't prepare the drop", back: 'Go back', drop: 'Click to drop',

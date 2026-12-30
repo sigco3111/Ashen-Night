@@ -80,7 +80,7 @@ export function createMissionRunner({ loop, renderer, loader, audio, hud, input,
     screens.setMissionView(true);
     renderer.resize();
     const takeSeat = () => { audio.resume(); input.requestLock(); };
-    const world = await loader.enter(missionId, { ...options, swarm: settings.swarm }, { ...load, onDrop: takeSeat });
+    const world = await loader.enter(missionId, { ...options, swarm: options.swarm ?? settings.swarm }, { ...load, onDrop: takeSeat });
     const out = world ? await play(world, takeSeat, load.onWon ?? (() => {})) : { status: 'title' as const };
     screens.setMissionView(false);
     loop.mode = 'menu';

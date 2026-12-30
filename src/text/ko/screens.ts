@@ -13,7 +13,8 @@ export default {
     start: '이야기 시작', resume: '이어하기', restart: '새로 시작', locked: '이야기를 끝까지 보면 열립니다', headphones: '헤드폰 권장',
     newer: (version: string) => `새 버전이 나왔습니다 (${version})`, toNewer: '바로가기',
     /** What each mode beside the story is about. */
-    modes: { replay: '이야기의 밤을 골라 다시 하기', skirmish: '직접 고른 전장에서 끝없는 밤' },
+    modes: { challenge: '이번 주', replay: '이야기의 밤을 골라 다시 하기', skirmish: '직접 고른 전장에서 끝없는 밤' },
+    challengeNote: '이번 주 모두 같은 전장에서 겨루기',
   },
   credits: {
     title: '만든 사람',
@@ -96,6 +97,36 @@ export default {
     ledger: '부품 내역', copy: '복사', samePlace: '같은 곳에서 다시 하기', setup: '설정 바꾸기',
   },
 
+  challenge: {
+    title: '주간 도전', modes: '매주 같은 전장에서 겨루기',
+    week: (from: string, to: string) => `${from} ~ ${to}`,
+    opens: '매주 월요일 0시에 새 전장이 열립니다',
+    place: '전장', mech: '기체', rules: '규칙', loadout: '폭격',
+    swarm: (mult: string) => `적과 아군 ×${mult}`,
+    noShop: '상점 없이 정해진 기체와 폭격으로 나갑니다',
+    best: '이번 주 최고 기록', none: '아직 기록이 없습니다',
+    grade: '등급', start: '도전 시작',
+    again: '같은 조건으로 다시',
+  },
+  career: {
+    title: '전적', modes: '기록과 업적',
+    battles: '치른 전투', wins: '이긴 밤', kills: '누적 처치', time: '싸운 시간', strikes: '부른 폭격',
+    badges: '업적', count: (have: number, all: number) => `${have} / ${all}`,
+    earned: (name: string) => `업적 달성: ${name}`,
+  },
+  badges: {
+    firstWin: { name: '첫 밤', desc: '밤 하나를 지켜냈다' },
+    storyEnd: { name: '일곱 밤', desc: '이야기를 끝까지 보았다' },
+    kills100: { name: '백', desc: '한 밤에 100을 처치했다' },
+    kills1000: { name: '천', desc: '한 밤에 1,000을 처치했다' },
+    career10k: { name: '만', desc: '모두 합쳐 10,000을 처치했다' },
+    strike500: { name: '궤도 사격', desc: '한 밤에 폭격으로 500을 처치했다' },
+    flawless: { name: '무사', desc: '기체를 잃지 않고 밤을 지켜냈다' },
+    wave10: { name: '열 번째 파도', desc: '자유 전투에서 10 웨이브를 넘겼다' },
+    extracted: { name: '귀환', desc: '철수선을 타고 빠져나왔다' },
+    challengeS: { name: 'S등급', desc: '주간 도전에서 S등급을 받았다' },
+    fivePlaces: { name: '다섯 전장', desc: '다섯 곳에서 최고 기록을 세웠다' },
+  },
   lock: '클릭해서 조종석에 앉기',
   loading: {
     failed: '강하를 준비하지 못했습니다', back: '돌아가기', drop: '클릭해서 강하',

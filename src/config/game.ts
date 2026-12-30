@@ -4,7 +4,7 @@ import { T, worded } from '../text/index.ts';
 import { STORED } from './trial.ts';
 
 export const GAME = {
-  version: '1.0.0',
+  version: '1.1.0',
   // where the campaign is stored, and with a suffix all that belongs to it (RECORDS in ui.ts). The number goes up when a stored campaign no longer fits: knots renamed, nights that
   // mean something else, other fields, strikes or upgrades taken out. Nobody converts what lies under the old key: it is not seen, and a new game begins
   saveKey: `${STORED}-save-v3`,

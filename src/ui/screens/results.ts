@@ -4,6 +4,8 @@ import { clock } from '../../core/text.ts';
 import { T } from '../../text/index.ts';
 import { h } from '../dom.ts';
 import { optionLabel, recordEndless } from '../skirmish.ts';
+import type { ChallengeSetup } from '../../core/campaign/challenge.ts';
+import type { ChallengeRun } from '../challenge.ts';
 import { resultSheet } from './resultsheet.ts';
 import type { MissionResult } from '../../sim/director.ts';
 import type { Sheet, Figure } from './resultsheet.ts';
@@ -46,7 +48,7 @@ const verdictOf = (id: 'won' | 'half' | 'extracted') => ({ text: T.screens.resul
 const kills = (res: MissionResult) => ({ label: T.screens.results.kills, count: res.kills });
 
 /** The score, with the run to compare it with: the best so far, or the one that was just beaten. */
-function score(points: number, { isNew, previous, best }: ReturnType<typeof recordEndless>) {
+function score(points: number, { isNew, previous, best }: { isNew: boolean; previous: { score: number; time: number } | null; best: { score: number; time: number } | null }) {
   const other = isNew ? previous : best, words = T.screens.results;
   const than = other && `${isNew ? words.previous : words.best} ${T.screens.points(other.score.toLocaleString())} · ${clock(other.time)}`;
   return { label: words.score, count: points, tag: isNew && words.newRecord, than };
@@ -85,6 +87,27 @@ export function createResults(kit: Kit, calm: () => boolean) {
         foot: h('div', { class: 'seed-share' }, h('span', { class: 'muted' }, T.screens.free.code), h('b', {}, code),
           kit.button(words.copy, () => kit.copy(code, T.screens.free.copied))),
         choices: [[words.samePlace, 'retry'], [words.setup, 'setup'], [T.screens.toTitle, 'menu']],
+      });
+    },
+
+    /**
+     * A run of the weekly challenge is over: what it was fought under, the grade it earned and the best of the week it stands
+     * against. record: what recordChallenge() answered. Resolves 'retry' (the same challenge again) or 'menu'.
+     */
+    challengeResults(res: MissionResult, { setup, grade, record }: { setup: ChallengeSetup; grade: string; record: { best: ChallengeRun; previous: ChallengeRun | null; isNew: boolean } }) {
+      const words = T.screens.results, challenge = T.screens.challenge;
+      return show({
+        verdict: res.extracted ? verdictOf('extracted') : false,
+        place: `${challenge.title} · ${optionLabel('biome', setup.place.biome)}`,
+        about: [optionLabel('weather', setup.place.weather), optionLabel('time', setup.place.time), T.screens.difficulty],
+        figures: [
+          outcome(res, MISSIONS.skirmish),
+          { label: challenge.grade, text: grade, look: 'gain' },
+          score(res.score, record),
+          { label: words.wave, count: res.wave },
+        ],
+        lists: [{ rows: [[words.kills, res.kills.toLocaleString()], ...fightRows(res)] }],
+        choices: [[challenge.again, 'retry'], [T.screens.toTitle, 'menu']],
       });
     },
 

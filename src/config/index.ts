@@ -10,6 +10,7 @@ export * from './combat/swarm.ts';
 export * from './combat/giant.ts';
 export * from './missions/campaign.ts';
 export * from './missions/endless.ts';
+export * from './missions/challenge.ts';
 export * from './missions/defence.ts';
 export * from './missions/valley.ts';
 export * from './missions/breach.ts';

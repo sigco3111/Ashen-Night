@@ -3,6 +3,8 @@
 import { createLoadingScreen } from './loading.ts';
 import { createCredits } from './screens/credits.ts';
 import { createFreePlay } from './screens/freeplay.ts';
+import { createChallenge } from './screens/challenge.ts';
+import { createCareer } from './screens/career.ts';
 import { createKit } from './screens/kit.ts';
 import { T } from '../text/index.ts';
 import { h } from './dom.ts';
@@ -27,6 +29,8 @@ export function createScreens(root: HTMLElement, audio: Audio, { perfText = null
     credits: createCredits(kit),
     prep,
     skirmish: createFreePlay(kit, prep),
+    challenge: createChallenge(kit),
+    career: createCareer(kit),
     toast: kit.toast,
     loading: (info: LoadInfo) => createLoadingScreen(root, audio, info),
     /** Page layout: menus over the 2D backdrop, or a mission's canvas. */

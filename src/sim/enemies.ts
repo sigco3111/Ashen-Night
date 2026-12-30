@@ -1,10 +1,10 @@
-import type { EnemyDef, Owner, Enemy, World } from './types.ts';
+import type { EnemyDef, EnemyType, Owner, Enemy, World } from './types.ts';
 // The swarm '잿떼'. Each machine senses its target, its behaviour picks a heading and its telegraphed
 // attacks, a shared integrator moves the body, and separation, obstacles and contact damage run in one pass afterwards.
 import { DESTRUCTION, ENEMIES, ENEMY_AI as AI } from '../config/index.ts';
 import { dist2 } from '../core/math.ts';
 import { explode } from './combat.ts';
-import { isBig, restState, setState, updateRising } from './enemies/body.ts';
+import { isBig, restState, setState, spawnEnemy, updateRising } from './enemies/body.ts';
 import { bomber, chase, flyer, leaper, mine } from './enemies/fodder.ts';
 import { countArtillery, mortar, reaver, spitter, thorn } from './enemies/gunners.ts';
 import { boss, charger, giant, spawner } from './enemies/heavies.ts';
@@ -27,11 +27,11 @@ const stand = () => false;
 
 // A behaviour returns true when it moved the body itself.
 const BEHAVIOUR = {
-  mite: chase, beetle: chase, leaper, spitter, bomber, charger, flyer, reaver, mortar, thorn, mine, furnace: stand, greatfurnace: stand, gland: stand, heap: stand,
+  mite: chase, beetle: chase, cluster: chase, leaper, spitter, bomber, charger, flyer, reaver, mortar, thorn, mine, furnace: stand, greatfurnace: stand, gland: stand, heap: stand,
   brood: spawner, nest: spawner, greatnest: spawner, mothernest: spawner, colossus: boss, massif: giant,
 } as Record<string, (world: World, enemy: Enemy, def: EnemyDef, dt: number) => boolean | void>;
 
-const POPS: Enemy[] = [];
+const POPS: Enemy[] = [], SPLIT: Enemy[] = [];
 
 /** Remove an attack's telegraph and return to rest (a stun interrupts a windup, so nothing lands untelegraphed). */
 function cancelAttack(world: World, enemy: Enemy, def: EnemyDef) {
@@ -94,6 +94,7 @@ function sweepDead(world: World) {
     const enemy = list[index];
     if (!enemy.dead) list[written++] = enemy;
     else if (!enemy.spent && ENEMIES[enemy.type].deathBlast) POPS[pops++] = enemy;
+    else if (!enemy.spent && ENEMIES[enemy.type].splits) SPLIT.push(enemy);
   }
   list.length = written;
   for (let index = 0; index < pops; index++) {
@@ -101,6 +102,22 @@ function sweepDead(world: World) {
     explode(world, enemy.x, enemy.y, blast.r, blast.damage, { ap: ENEMIES[enemy.type].ap, knock: blast.knock, source: enemy.type, friendly: false, owner: DESTRUCTION.envOwner as Owner });
   }
   POPS.length = 0;
+  spill(world);
+}
+
+/**
+ * What climbs out of a machine that bursts: its `splits`, spread around where it fell, each a little apart so they do not
+ * start inside one another.
+ */
+function spill(world: World) {
+  for (const enemy of SPLIT) {
+    const split = ENEMIES[enemy.type].splits!;
+    for (let index = 0; index < split.count; index++) {
+      const angle = (index / split.count) * Math.PI * 2 + enemy.facing, reach = ENEMIES[enemy.type].radius * 0.9;
+      spawnEnemy(world, split.type as EnemyType, enemy.x + Math.cos(angle) * reach, enemy.y + Math.sin(angle) * reach);
+    }
+  }
+  SPLIT.length = 0;
 }
 
 /** Advance every machine one step. */
