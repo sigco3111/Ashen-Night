@@ -1,51 +1,46 @@
-# Ashen Night
+# 잿빛 밤 · 고도화판 (Ashen Night · 비공식 한국어 고도화판)
 
-## ▶ [Play it now in your browser](https://s1974565.github.io/Ashen-Night/play/ashen-night.html)
+밤마다 땅에서 올라오는 기계 무리를 궤도 폭격으로 밀어내는 1인칭 기갑 슈터입니다. 브라우저에서 바로 하고,
+내려받은 HTML 파일 하나로도 돌아갑니다. 원작 **Ashen Night 1.0.0**(s1974565)에 없는 것들을 더한 비공식
+고도화판이며, 비상업·출처 표기 조건(PolyForm Noncommercial 1.0.0)을 그대로 따릅니다.
 
-You need a desktop browser, a mouse, a keyboard and WebGL2. Want the file instead? Grab [ashen-night.html](https://github.com/s1974565/Ashen-Night/blob/main/play/ashen-night.html) (the download button is at the top right of that page) and open it in the browser.
+- 바로 하기: https://sigco3111.github.io/Ashen-Night/play/ashen-night.html
+- 원작: https://github.com/s1974565/Ashen-Night
+- 만든 사람: Jinyoung Jeong (기획·밸런스·연출·지형·이야기), 코드 대부분 Claude Opus 5.6
 
-A first-person mech shooter that runs in your browser. Thousands of alien creatures climb out of the ground every night, and you call down orbital strikes until the sun is up.
+## 이 판에 더한 것
 
-I made this because I wanted to take on a truly ridiculous number of enemies and wipe them all out.
+### 주간 도전 (Weekly challenge)
+매주 월요일 0시에 전장·난이도·기체·폭격 편성이 바뀝니다. 같은 주에는 누구나 같은 시드의 같은 판을 하고,
+상점 없이 정해진 기체로 나갑니다. 점수로 S / A / B / C 등급이 나오고, 주마다 최고 기록을 8주까지 남깁니다.
+이야기를 끝내지 않아도 처음부터 열려 있습니다.
 
-## What's in it
+### 전적과 업적 (Record)
+치른 전투, 이긴 밤, 누적 처치, 싸운 시간, 부른 폭격을 모든 판에서 합산해 남기고, 그 위에 업적 11종이 붙습니다
+(첫 밤, 일곱 밤, 백·천·만 처치, 궤도 사격, 무사, 열 번째 파도, 귀환, S등급, 다섯 전장). 처음 화면의 `전적`에서 봅니다.
 
-- Huge swarms, up to 2,000 enemies alive at once
-- Orbital strikes called in with arrow-key codes, each with its own job
-- Jumping, dashing, and bailing out on foot when your mech goes down
-- A story of seven nights in which what you decide and hold changes the nights to come
-- Free play on generated maps, plus a mode to hold the line and one to break through it
-- Everything in one HTML file, no server needed
+### 알집충 (Eggback)
+죽으면 도약충 세 마리가 튀어나오는 지원형 개체입니다. 자유 전투 6웨이브부터 만날 수 있습니다.
 
-Playable in Korean and English.
+## 원작에서 그대로인 것
+일곱 밤의 이야기, 선택과 그 결과, 적 21종과 궤도 폭격 14종의 수치, 난이도, 세이브 형식, 화면과 소리.
+자세한 구조는 원작의 `docs/`를 그대로 두었습니다([개발](docs/DEVELOPMENT.md), [구조](docs/ARCHITECTURE.md),
+[인수인계](docs/HANDOVER.md)).
 
-## Build it
+## 조작
+데스크톱 브라우저(WebGL2)에서 마우스와 키보드로 합니다. 이동 `WASD`, 시점 마우스, 주무기 좌클릭, 로켓 우클릭,
+돌진 `Shift`, 점프 `Space`, 폭격 코드 방향키, 폭격 취소 `X`, 전체 지도 `Tab`, 일시 정지 `Esc`.
 
+## 빌드
 ```
-npm install
-npm run build
+npm ci
+npm run typecheck
+npm test
+node build.mjs --min   # dist/index.html 한 파일
 ```
+`node build.mjs --min && cp dist/index.html play/ashen-night.html` 로 배포본을 갱신합니다.
 
-That writes `dist/index.html`.
-
-## About
-
-This is just a hobby. I'm throwing in everything I find fun: Titanfall 2, Helldivers 2 and whatever comes next. It's heavily inspired by Helldivers 2. No idea when the next update will be.
-
-It's unofficial, noncommercial, and not affiliated with the makers of those games.
-
-Found a bug or have an idea? Leave it in the [issues](https://github.com/s1974565/Ashen-Night/issues).
-
-Poking at the code? Start with [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
-
-## Credits
-
-Designed and directed by Jinyoung Jeong, who decided the balance, staging, terrain, story and more. It was finished through constant playtesting and the valuable feedback of players. Most of the code was made with Claude Opus 5.6, with help from OpenAI Astra 6.3.
-
-## License
-
-[Free for noncommercial use with credit (PolyForm Noncommercial 1.0.0).](LICENSE.md) Libraries, fonts and the recording it uses are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
-## Special thanks
-
-- Arcalive 리젠트
+## 라이선스와 출처
+- 원작 코드·이야기·그림: Jinyoung Jeong, PolyForm Noncommercial License 1.0.0 (`LICENSE.md`).
+- 라이브러리·폰트·녹음: `THIRD_PARTY_NOTICES.md`.
+- 이 판은 원작자와 무관한 비공식 개조판입니다. 원작자 요청이 있으면 내립니다.
