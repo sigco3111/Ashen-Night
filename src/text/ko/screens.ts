@@ -15,6 +15,7 @@ export default {
     /** What each mode beside the story is about. */
     modes: { challenge: '이번 주', replay: '이야기의 밤을 골라 다시 하기', skirmish: '직접 고른 전장에서 끝없는 밤' },
     challengeNote: '이번 주 모두 같은 전장에서 겨루기',
+    epilogueNote: '마지막 밤 뒤의 여명, 철수선이 올 때까지',
   },
   credits: {
     title: '만든 사람',

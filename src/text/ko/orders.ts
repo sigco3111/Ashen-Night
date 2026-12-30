@@ -8,6 +8,7 @@ const GATES = ['수문에서 잿떼 저지', '동이 틀 때까지 유도탑 사
 export default {
   head: '목표',
   goals: {
+    epilogue: ['여명이 밝을 때까지 무리 정리', '철수선이 오면 타고 나가기'],
     1: ['방벽에서 잿떼 저지', '동이 틀 때까지 갈대목 사수'],
     2: ({ place }: { place: string }) => (place === 'generator'
       ? ['발전 단지로 오는 잿떼 저지', '동이 틀 때까지 발전 설비 사수']

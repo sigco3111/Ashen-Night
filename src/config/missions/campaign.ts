@@ -1,5 +1,5 @@
 import type { Catalog } from '../records.ts';
-export type MissionId = number | 'skirmish' | 'breach' | 'defence';
+export type MissionId = number | 'skirmish' | 'breach' | 'defence' | 'epilogue';
 
 // Night definitions: objective, duration, spawn phases and scripted events.
 // phases: from time t (s) `rate` enemies per second, picked by the weights in `mix`, are saved up and come as packs of `pack`
@@ -39,6 +39,7 @@ import { BREACH, BREACH_RECIPE } from './breach.ts';
 import { CONVOY } from './convoy.ts';
 import { DAM_RECIPE, DEFENCE, DEFENCE_RECIPE } from './defence.ts';
 import { LANDING } from './nests.ts';
+import { NIGHT_RECIPES } from '../world/worldgen.ts';
 import { T, worded } from '../../text/index.ts';
 
 /** What nights 4 and 6 have in common with the long battles on the same maps, `defence` and `breach`, which no menu leads to: only tests and tools play them (their maps and rules: DEFENCE, BREACH). */
@@ -241,6 +242,20 @@ const missionsData = worded({
     arena: [5400, 7200], duration: 0, objective: 'finale', tide: true, worth: 0.05, special: 1.3, noAllies: true, slots: 5, fleet: true, lift: 'clear', liftAfter: 4, sweeps: true,
     wrecks: { colossus: { most: 4, least: 8, longest: 30, goes: 5 }, massif: { most: 2, least: 8, longest: 30, goes: 8 } },
     phases: [], events: [], reward: 0,
+  },
+  // the morning after the seven nights: the fortress of the first night again at first light, the sacs of the last brood
+  // among what comes, and the quake the fleet left in the player's hands. It ends when the player is taken off, or falls.
+  epilogue: {
+    arena: [5400, 7200], recipe: { ...NIGHT_RECIPES[1], time: 'predawn', weather: { kind: 'clear', intensity: 0.2 } },
+    duration: 0, objective: 'endless', worth: 0.6, special: 1.4, lift: 'now',
+    phases: [], reward: 0,
+    events: [
+      { t: 10, assault: 700, mix: { mite: 40, leaper: 1 } },
+      { t: 40, spawn: 'cluster', count: 3 },
+      { t: 80, assault: 1200, mix: { mite: 40, beetle: 1, cluster: 0.4 } },
+      { t: 130, spawn: 'cluster', count: 5 },
+      { t: 170, assault: 1600, mix: { mite: 36, bomber: 1, leaper: 1, cluster: 0.3 } },
+    ],
   },
   // free play: a generated map from the skirmish options, waves without end (ENDLESS drives the pacing)
   skirmish: {

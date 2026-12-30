@@ -4,7 +4,7 @@ import stories from 'story-json';
 import workerCode from 'sound-worker';
 import song from 'song-file';
 import { GAME, STRIKES, DIFFICULTY, LOADING, MISSIONS, SCREENS } from '../config/index.ts';
-import { fillSlots, fitLevels, kitFor, newCampaign, refundClosed, unlockStrike, nthOf, STARTING_STRIKES } from '../core/campaign/progress.ts';
+import { fillSlots, fitLevels, kitFor, newCampaign, refundClosed, unlockStrike, nthOf, STARTING_STRIKES, LOADOUT_STRIKES } from '../core/campaign/progress.ts';
 import { challengeFor, gradeOf } from '../core/campaign/challenge.ts';
 import { createPerf } from '../core/perf.ts';
 import { forget, load, store } from '../core/storage.ts';
@@ -288,6 +288,26 @@ async function runChallenge() {
 }
 
 /**
+ * The eighth night: the fortress at first light, with every strike in hand and the quake among them. Nothing is kept but
+ * the record of the battle, and it is played again as often as the player likes.
+ */
+async function runEpilogue() {
+  for (;;) {
+    const run: Campaign = {
+      ...newCampaign('normal'), unlocked: [...LOADOUT_STRIKES], loadout: ['quake', 'barrage', 'sentry', 'resupply'],
+      seed: 1 + Math.floor(Math.random() * 999999), weapon: 'gatling',
+    };
+    const out = await missions.run('epilogue', { ...kitFor(run, 'epilogue'), seed: run.seed },
+      { info: { eyebrow: T.missions.epilogue.title, title: landOf('epilogue'), ...ordersOf('epilogue') } });
+    if (out.status === 'title') return;
+    if (out.status === 'restart') continue;
+    toastBadges(noteBattle(out.result));
+    const pick = await screens.epilogueResults(out.result);
+    if (pick === 'menu') return;
+  }
+}
+
+/**
  * Settings, with the difficulty of the story `run` if there is one, and the language outside a mission, whose HUD has its words already.
  * A new quality preset is the caller's to apply.
  */
@@ -368,6 +388,7 @@ async function boot(): Promise<void> {
       continue;
     }
     if (pick === 'challenge') { await runChallenge(); continue; }
+    if (pick === 'epilogue') { await runEpilogue(); continue; }
     if (pick === 'career') { await screens.career(); continue; }
     if (pick === 'replay') { await runReplay(); continue; }
     if (pick === 'skirmish') { await runFreePlay(); continue; }

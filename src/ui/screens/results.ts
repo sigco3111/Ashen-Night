@@ -1,5 +1,5 @@
 // What a battle came to: one sheet for a night of the story and an endless run.
-import { BREACH, MISSIONS, WEAPONS } from '../../config/index.ts';
+import { BREACH, DEFENCE_RECIPE, MISSIONS, WEAPONS } from '../../config/index.ts';
 import { clock } from '../../core/text.ts';
 import { T } from '../../text/index.ts';
 import { h } from '../dom.ts';
@@ -33,7 +33,7 @@ const OUTCOMES: Record<string, (result: MissionResult, mission: Definition, word
     ? { label: words.building, count: Math.max(1, Math.round(hp * 100)), format: percent, marks: [hp] }
     : { label: words.buildingLost, text: words.collapsed, marks: [0], bad: true }),
   nests: (res, { nests }, words) => tally(words.nests, nests!, nests!), // the night is not won before
-  lines: ({ linesHeld }, { recipe }, words) => tally(words.lines, linesHeld!, recipe!.special.stronghold.lines.length),
+  lines: ({ linesHeld }, { recipe }, words) => tally(words.lines, linesHeld!, DEFENCE_RECIPE.special.stronghold.lines.length),
   breach: ({ linesBroken, baseDown }, mission, words) => (linesBroken === BREACH.lines.length && !baseDown
     ? { label: words.base, text: words.baseStands, bad: true } // all walls are down and it is lost: the base is what was missing
     : tally(words.walls, linesBroken!, BREACH.lines.length)),
@@ -87,6 +87,18 @@ export function createResults(kit: Kit, calm: () => boolean) {
         foot: h('div', { class: 'seed-share' }, h('span', { class: 'muted' }, T.screens.free.code), h('b', {}, code),
           kit.button(words.copy, () => kit.copy(code, T.screens.free.copied))),
         choices: [[words.samePlace, 'retry'], [words.setup, 'setup'], [T.screens.toTitle, 'menu']],
+      });
+    },
+
+    /** The eighth night is over: what it came to, and the way back in. Resolves 'retry' or 'menu'. */
+    epilogueResults(res: MissionResult) {
+      const words = T.screens.results;
+      return show({
+        verdict: res.extracted ? verdictOf('extracted') : false,
+        place: MISSIONS.epilogue.title,
+        figures: [outcome(res, MISSIONS.epilogue), { label: words.wave, count: res.wave }, { label: words.score, count: res.score }],
+        lists: [{ rows: [[words.kills, res.kills.toLocaleString()], ...fightRows(res)] }],
+        choices: [[words.samePlace, 'retry'], [T.screens.toTitle, 'menu']],
       });
     },
 

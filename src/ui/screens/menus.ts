@@ -8,7 +8,7 @@ import type { PerfCopy } from './settings.ts';
 import type { MissionResult } from '../../sim/director.ts';
 import type { Kit } from './kit.ts';
 
-type TitlePick = 'new' | 'continue' | 'replay' | 'skirmish' | 'challenge' | 'career' | 'controls' | 'settings' | 'credits' | { language: string };
+type TitlePick = 'new' | 'continue' | 'replay' | 'skirmish' | 'challenge' | 'epilogue' | 'career' | 'controls' | 'settings' | 'credits' | { language: string };
 export type Replay = { night: number; difficulty: string };
 type NewVersion = Promise<string | null>;
 
@@ -65,8 +65,9 @@ export function createMenus(kit: Kit, perfCopy: PerfCopy) {
           : [button([words.resume, nightName(night) && h('small', {}, nightName(night))], () => done('continue'), { primary: true }),
             button(words.restart, () => done('new'), { quiet: true })]),
         // the weekly challenge asks nothing of the story: it stands on its own above the modes that it opens
-        h('div', { class: 'modes solo' }, button([h('b', {}, T.screens.challenge.title), h('small', {}, words.challengeNote)],
-          () => done('challenge'))),
+        h('div', { class: 'modes solo two' },
+          button([h('b', {}, T.screens.challenge.title), h('small', {}, words.challengeNote)], () => done('challenge')),
+          button([h('b', {}, T.missions.epilogue.title), h('small', {}, words.epilogueNote)], () => done('epilogue'))),
         h('div', { class: `modes ${modesOpen ? '' : 'locked'}` }, FREE_MODES.map((id) => button(
           modesOpen ? [h('b', {}, modeName(id)), h('small', {}, words.modes[id])] : [h('span', { class: 'lock', html: lockIcon }), modeName(id)],
           () => done(id), { disabled: !modesOpen }))),

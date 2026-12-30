@@ -111,6 +111,7 @@ export default {
     5: { title: 'Fifth night · Convoy' },
     6: { title: 'Sixth night · Breakthrough' },
     7: { title: 'Final night · Ashen dawn' },
+    epilogue: { title: 'The eighth night · First light', brief: 'The morning after the last night: what is left of the swarm at Reedwater, and a ship to take you off when you are done.' },
     skirmish: { title: 'Free play · Endless night', brief: 'Hold out until you run out of spare mechs.' },
     defence: { title: 'Hold the lines', brief: 'Protect the guide tower until dawn. If a floodgate falls, fall back to the next line.' },
     breach: { title: 'Break the walls', brief: 'Break the shield over a gate, then destroy the two furnaces inside to open it. One gate per wall is enough. Fewer enemies come once the nests in front of it are gone. The large base lies behind the third wall.' },

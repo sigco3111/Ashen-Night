@@ -15,6 +15,7 @@ export default {
     /** What each mode beside the story is about. */
     modes: { challenge: 'This week', replay: 'Play any night of the story again', skirmish: 'Endless night on ground you pick' },
     challengeNote: 'The same battle for everyone, this week',
+    epilogueNote: 'First light after the last night, until the ship comes',
   },
   credits: {
     title: 'Credits',

@@ -8,6 +8,7 @@ const GATES = ['Stop the swarm at the floodgates', 'Hold the guide tower until d
 export default {
   head: 'Objectives',
   goals: {
+    epilogue: ['Clear the swarm until the sun is up', 'Leave on the ship when it comes'],
     1: ['Stop the swarm at the wall', 'Hold Reedwater until dawn'],
     2: ({ place }: { place: string }) => (place === 'generator'
       ? ['Stop the swarm at the power complex', 'Protect the machinery until dawn']
